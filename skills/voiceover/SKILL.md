@@ -53,9 +53,11 @@ is relative to `public/`, for example `audio/scene-01.wav`. For ffmpeg, likewise
 derive each visual segment's length from the successful audio duration and any
 explicit pause. Listen to transitions and check the final frame for clipped words.
 
-Natiq has no word timestamps. Prefer scene-level captions, or label proportional
-caption timings as **estimated** and manually review them. Use a separate forced
-alignment tool if the user needs accurate word highlighting. Render a preview,
+Natiq has no word timestamps. Prefer scene-level captions. For captions timed to
+the actual speech, transcribe the final narration with the subtitles skill: its
+segments carry approximate start and end times per sentence. Otherwise label
+proportional caption timings as **estimated** and manually review them. Use a
+separate forced alignment tool if the user needs accurate word highlighting. Render a preview,
 check Arabic shaping/RTL text, voice/music balance, pacing and pronunciation, then
 render the requested output. Refer to the README example for a minimal Remotion
 composition and render command.

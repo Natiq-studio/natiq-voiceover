@@ -1,10 +1,12 @@
 # Natiq voiceover
 
-Algerian Darija voiceovers inside Claude Code for Remotion, motion graphics and
-ffmpeg projects. The plugin adds a practical video workflow skill and connects to
+Algerian Darija voiceovers and subtitles inside Claude Code for Remotion, motion
+graphics and ffmpeg projects. The plugin adds two video workflow skills, one to
+narrate and one to transcribe and caption, and connects to
 [Natiq Studio](https://natiq.studio)'s remote MCP server. No local speech model or
-server is needed. The plugin is MIT licensed; Natiq generation is a paid service
-using your account's tokens and [API terms and pricing](https://natiq.studio/api/docs/).
+server is needed. The plugin is MIT licensed; Natiq voiceovers and transcriptions
+are a paid service using your account's tokens and
+[API terms and pricing](https://natiq.studio/api/docs/).
 
 ## Availability
 
@@ -35,9 +37,15 @@ open `/plugin`, select the installed Natiq plugin, and choose **Configure option
 `/reload-plugins` if the tools have not appeared. Paste keys only into the
 configuration prompt, never into a chat message or a repository.
 
-Use `/natiq-voiceover:voiceover` or ask for an Algerian voiceover in a video task.
+Use `/natiq-voiceover:voiceover` or ask for an Algerian voiceover in a video task,
+and `/natiq-voiceover:subtitles` or ask for Darija subtitles or a transcript.
 If `/mcp` reports 401, check that the configured key has not expired or been revoked.
 A 403 may mean the key is read-only. Respect rate-limit delays.
+
+### Upgrading to 1.2
+
+Version 1.2 adds speech to text: three MCP tools and the subtitles skill. Update
+the marketplace and plugin through `/plugin`; your saved key keeps working.
 
 ### Upgrading from 1.0
 
@@ -77,6 +85,9 @@ To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
 | `generate_speech` | Submit one scene; spends tokens once per call |
 | `get_speech` | Poll an owned job and refresh its audio URL |
 | `list_speech` | Recover recent jobs after an interrupted response |
+| `start_transcription` | Get a one-time link to upload one Darija recording; spends tokens per started minute on upload |
+| `get_transcription` | Poll an owned transcription; `format: "srt"` adds subtitles |
+| `list_transcriptions` | Recover recent transcriptions after an interrupted upload |
 
 Generation is asynchronous. Save the returned `speech_...` ID and poll until
 `success` or `failed`, waiting at least the returned `poll_after_seconds`.
@@ -84,6 +95,27 @@ Never submit again just because the job is pending. A lost submit response is
 ambiguous: inspect recent jobs before deciding whether another paid call is needed.
 There is no automatic deduplication or idempotency key. Reuse downloaded clips
 when narration and performance settings have not changed.
+
+## Speech to text and subtitles
+
+`start_transcription` returns a one-time upload link and a ready `curl` command.
+Claude uploads the local file once, with no Authorization header (the link is the
+permission and expires after 15 minutes), then polls `get_transcription` about
+every 3 seconds until `success` or `failed`. The server accepts WAV, MP3,
+OGG/Opus, FLAC or AIFF up to 10 minutes and 25 MB; extract or convert anything
+else first, for example a video's audio:
+
+```bash
+ffmpeg -i input.mp4 -vn -ac 1 -ar 16000 -b:a 48k transcribe/audio.mp3
+```
+
+The transcript is Darija in Arabic letters, with French and other Latin-script
+words kept in Latin letters as they were said (maximum, la réclamation). It
+comes as text, as segments with approximate start and end times in seconds,
+and, with `format: "srt"`, as subtitles. Timing is per sentence, not per word.
+Tokens are spent per started minute of audio and refunded when a transcription
+fails or finds no speech. The uploaded audio is deleted once the transcript is
+ready.
 
 ## Example: request to rendered video
 
@@ -156,12 +188,15 @@ npx remotion render src/index.tsx Promo out/promo.mp4
 For a new project, first follow [Remotion's setup guide](https://www.remotion.dev/docs/).
 The sample assumes the existing project's Remotion/React dependencies and an
 Arabic-capable font. Caption display is scene-level and **estimated**, not word
-alignment. Natiq provides total clip duration, not word timestamps. Accurate
-karaoke highlighting needs a separate alignment step.
+alignment. Natiq provides total clip duration, not word timestamps. For captions
+timed to the actual speech, transcribe the final narration with the subtitles
+skill and use its segments; accurate karaoke highlighting still needs a separate
+alignment step.
 
 ## Privacy and contributions
 
-Your narration and generation settings are sent to Natiq. Audio URLs may grant
+Your narration, generation settings and any audio you transcribe are sent to
+Natiq. Audio URLs and upload links may grant
 temporary access to private audio; download locally before rendering and do not
 commit those URLs. The remote server cannot write files on your machine.
 

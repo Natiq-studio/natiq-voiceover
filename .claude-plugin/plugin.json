@@ -1,7 +1,7 @@
 {
   "name": "natiq-voiceover",
-  "version": "1.1.0",
-  "description": "Algerian Darija voiceovers for Remotion, motion graphics and ffmpeg projects.",
+  "version": "1.2.0",
+  "description": "Algerian Darija voiceovers and subtitles for Remotion, motion graphics and ffmpeg projects.",
   "author": {
     "name": "Natiq Studio"
   },
@@ -10,6 +10,8 @@
   "license": "MIT",
   "keywords": [
     "voiceover",
+    "subtitles",
+    "speech-to-text",
     "algerian-darija",
     "remotion",
     "video"
@@ -18,7 +20,7 @@
     "api_key": {
       "type": "string",
       "title": "Natiq API key",
-      "description": "Paste a write-scoped key from https://natiq.studio/api/keys/. Generation uses your Natiq token balance.",
+      "description": "Paste a write-scoped key from https://natiq.studio/api/keys/. Voiceovers and transcriptions use your Natiq token balance.",
       "required": true,
       "sensitive": true
     }
