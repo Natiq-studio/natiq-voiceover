@@ -11,7 +11,7 @@ are a paid service using your account's tokens and
 ## Availability
 
 The remote MCP server is live at `https://natiq.studio/mcp`. Follow the
-[Connect to Claude guide](https://natiq.studio/api/claude/) or use the install
+[Connect to Claude guide](https://natiq.studio/claude/) or use the install
 steps below. A Natiq account, write-scoped API key and token balance are required.
 
 ## Install
@@ -70,7 +70,7 @@ For clients that use environment variables, this configuration remains supported
 ```
 
 Set `NATIQ_API_KEY` in the environment that launches your client. Alternatively,
-use the direct CLI command in the [connection guide](https://natiq.studio/api/claude/).
+use the direct CLI command in the [connection guide](https://natiq.studio/claude/).
 Install either connection to avoid duplicate Natiq tools.
 
 To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
@@ -81,8 +81,8 @@ To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
 | --- | --- |
 | `list_voices` | Discover current voice IDs and previews |
 | `list_purposes` | Discover delivery styles |
-| `check_balance` | Read remaining tokens and pricing |
-| `generate_speech` | Submit one scene; spends tokens once per call |
+| `check_balance` | Read remaining tokens, TTS/STT pricing and your account's `max_text_length` per clip |
+| `generate_speech` | Submit one scene (`country`: `dz`, `msa`, `fr`, `en`; `speed`: `slow`, `normal`, `fast`); spends tokens once per call |
 | `get_speech` | Poll an owned job and refresh its audio URL |
 | `list_speech` | Recover recent jobs after an interrupted response |
 | `start_transcription` | Get a one-time link to upload one Darija recording; spends tokens per started minute on upload |

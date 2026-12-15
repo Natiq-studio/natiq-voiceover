@@ -7,7 +7,11 @@ Use the connected Natiq MCP tools and follow the server's instructions for
 catalogue discovery, billing, asynchronous jobs and download URLs. If the server
 is unavailable, explain the connection problem; never pretend audio was generated.
 
-Keep the narration conversational Algerian Darija, with short spoken sentences.
+Keep the narration conversational Algerian Darija, with short spoken sentences
+(or Arabic Fusha `country: "msa"`, or French `fr` / English `en` with an
+Algerian accent when requested; `country` defaults to `dz` and `speed` accepts
+`slow`, `normal`, or `fast`). Check `max_text_length` from `check_balance` so
+each scene stays within your account's per-clip character limit.
 Preserve product names and intentional French words. For high-stakes copy or
 uncertain regional phrasing, ask for a native-speaker review. Do not claim perfect
 Darija. Keep each scene independently editable, and keep one voice and delivery
