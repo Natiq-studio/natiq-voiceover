@@ -42,6 +42,21 @@ and `/natiq-voiceover:subtitles` or ask for Darija subtitles or a transcript.
 If `/mcp` reports 401, check that the configured key has not expired or been revoked.
 A 403 may mean the key is read-only. Respect rate-limit delays.
 
+### Recommended companion skill: authentic Algerian Darija writing
+
+For better Algerian Darija scripts (especially e-commerce ads, Reels/TikTok UGC,
+and avoiding Moroccan/Fusha drift before calling `generate_speech`), install the
+free open-source companion skill [`Natiq-studio/natiq-darija`](https://github.com/Natiq-studio/natiq-darija):
+
+```bash
+claude plugin marketplace add Natiq-studio/natiq-darija
+claude plugin install natiq-darija@natiq-darija
+```
+
+When installed, `/natiq-voiceover:voiceover` automatically defers Algerian
+Darija (`country: "dz"`) script drafting and auditing to
+`/natiq-darija:algerian-darija` before generating audio.
+
 ### Upgrading to 1.2
 
 Version 1.2 adds speech to text: three MCP tools and the subtitles skill. Update
@@ -201,8 +216,9 @@ temporary access to private audio; download locally before rendering and do not
 commit those URLs. The remote server cannot write files on your machine.
 
 New video workflow skills can live in `skills/<name>/SKILL.md`; the `natiq-tools`
-marketplace can list additional plugins later. Keep language coaching separate
-from this voiceover integration. No additional Darija coaching skill is included.
+marketplace can list additional plugins later. Algerian Darija writing and
+humanizer coaching lives in the separate companion plugin
+[`Natiq-studio/natiq-darija`](https://github.com/Natiq-studio/natiq-darija).
 
 Validate changes with `claude plugin validate .` and
 `claude plugin validate .claude-plugin/plugin.json`. Format follows the official
