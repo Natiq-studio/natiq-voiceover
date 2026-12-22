@@ -6,7 +6,7 @@
     {
       "name": "natiq-voiceover",
       "source": "./",
-      "description": "Algerian Darija voiceovers and subtitles for video projects."
+      "description": "Algerian Darija voiceovers and subtitles for video projects. Turn Darija text into speech (text to speech, TTS), and transcribe Darija audio to text or SRT, for Remotion, motion graphics and ffmpeg."
     }
   ]
 }

@@ -1,20 +1,35 @@
 {
   "name": "natiq-voiceover",
-  "version": "1.2.0",
-  "description": "Algerian Darija voiceovers and subtitles for Remotion, motion graphics and ffmpeg projects.",
+  "displayName": "Natiq Voiceover: Algerian Darija",
+  "version": "1.2.1",
+  "description": "Algerian Darija voiceovers and subtitles for video projects. Turn Darija text into speech (text to speech, TTS), and transcribe Darija audio to text or SRT, for Remotion, motion graphics and ffmpeg.",
   "author": {
-    "name": "Natiq Studio"
+    "name": "Natiq Studio",
+    "url": "https://natiq.studio"
   },
   "homepage": "https://natiq.studio",
+  "repository": "https://github.com/Natiq-studio/natiq-voiceover",
+  "documentationUrl": "https://natiq.studio/claude/",
+  "supportUrl": "https://github.com/Natiq-studio/natiq-voiceover/issues",
+  "termsOfServiceUrl": "https://natiq.studio/legal/terms/",
   "privacyPolicyUrl": "https://natiq.studio/legal/privacy/",
   "license": "MIT",
   "keywords": [
-    "voiceover",
-    "subtitles",
-    "speech-to-text",
     "algerian-darija",
+    "darija",
+    "algerian-arabic",
+    "arabic",
+    "text-to-speech",
+    "tts",
+    "voiceover",
+    "voice-over",
+    "speech-to-text",
+    "transcription",
+    "subtitles",
+    "srt",
     "remotion",
-    "video"
+    "video",
+    "mcp"
   ],
   "userConfig": {
     "api_key": {
