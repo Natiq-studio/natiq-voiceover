@@ -11,7 +11,7 @@ are a paid service using your account's tokens and
 ## Availability
 
 The remote MCP server is live at `https://natiq.studio/mcp`. Follow the
-[Connect to Claude guide](https://natiq.studio/claude/) or use the install
+[Connect to Claude guide](https://natiq.studio/claude/code/) or use the install
 steps below. A Natiq account, write-scoped API key and token balance are required.
 
 ## Install
@@ -85,7 +85,7 @@ For clients that use environment variables, this configuration remains supported
 ```
 
 Set `NATIQ_API_KEY` in the environment that launches your client. Alternatively,
-use the direct CLI command in the [connection guide](https://natiq.studio/claude/).
+use the direct CLI command in the [connection guide](https://natiq.studio/claude/code/).
 Install either connection to avoid duplicate Natiq tools.
 
 To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
