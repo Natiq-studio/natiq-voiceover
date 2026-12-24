@@ -57,6 +57,13 @@ When installed, `/natiq-voiceover:voiceover` automatically defers Algerian
 Darija (`country: "dz"`) script drafting and auditing to
 `/natiq-darija:algerian-darija` before generating audio.
 
+### Upgrading to 1.3
+
+Version 1.3 teaches the voiceover skill how a clip is performed: a delivery style
+for each scene, voices that suit the script, and the few tags that work, such as
+`[laughs]` and `[whispers]`. Update the marketplace and plugin through `/plugin`;
+your saved key keeps working.
+
 ### Upgrading to 1.2
 
 Version 1.2 adds speech to text: three MCP tools and the subtitles skill. Update
@@ -94,10 +101,10 @@ To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
 
 | Tool | Purpose |
 | --- | --- |
-| `list_voices` | Discover current voice IDs and previews |
-| `list_purposes` | Discover delivery styles |
+| `list_voices` | Discover current voice IDs, previews and what each voice suits |
+| `list_purposes` | Discover delivery styles and what each one is for |
 | `check_balance` | Read remaining tokens, TTS/STT pricing and your account's `max_text_length` per clip |
-| `generate_speech` | Submit one scene (`country`: `dz`, `msa`, `fr`, `en`; `speed`: `slow`, `normal`, `fast`); spends tokens once per call |
+| `generate_speech` | Submit one scene (`purpose`: a delivery style; `country`: `dz`, `msa`, `fr`, `en`; `speed`: `slow`, `normal`, `fast`); spends tokens once per call |
 | `get_speech` | Poll an owned job and refresh its audio URL |
 | `list_speech` | Recover recent jobs after an interrupted response |
 | `start_transcription` | Get a one-time link to upload one Darija recording; spends tokens per started minute on upload |
@@ -110,6 +117,30 @@ Never submit again just because the job is pending. A lost submit response is
 ambiguous: inspect recent jobs before deciding whether another paid call is needed.
 There is no automatic deduplication or idempotency key. Reuse downloaded clips
 when narration and performance settings have not changed.
+
+## Delivery styles and tags
+
+A clip is performed from three things: its words, its `purpose` and the tags inside
+the text. If you do not name a style, Claude chooses one from the mood of the scene.
+
+| `purpose` | Best for |
+| --- | --- |
+| `commercial_ad` (default) | Ads, announcements, funny or surprising texts |
+| `social_reel` | Vlogs and reels where somebody talks to the camera |
+| `story_telling` | Stories, sad or tender texts, documentaries, tutorials |
+| `other` | Phone messages and neutral information, read plainly |
+
+You can ask for a laugh, a whisper or a pause in your own words. Claude writes the
+tag in the text, right before the words it belongs to:
+
+```text
+دخل للحانوت باش يشري الخبز، [laughs] وخرج بلا صباطو.
+```
+
+These work on most voices: `[laughs]`, `[giggles]`, `[sigh]`, `[gasp]`, `[crying]`,
+`[whispers]`, `[tired]`, `[sarcastic]`, `[short pause]` and `[long pause]`. One or
+two in a clip are enough. Joy, anger and sadness come from the words, so tags such
+as `[happy]` or `[angry]` add little.
 
 ## Speech to text and subtitles
 
@@ -145,7 +176,7 @@ Claude discovers the catalogue and balance, writes the narration, then calls
 `generate_speech` once per scene with the returned voice ID. For example:
 
 ```json
-{"text":"راك حاب توصّل طلباتك بلا ما تتقلّق؟","voice":"VOICE_ID_FROM_LIST_VOICES"}
+{"text":"راك حاب توصّل طلباتك بلا ما تتقلّق؟","voice":"VOICE_ID_FROM_LIST_VOICES","purpose":"commercial_ad"}
 ```
 
 For each returned ID it calls `get_speech` with `{"speech_id":"RETURNED_JOB_ID"}`.

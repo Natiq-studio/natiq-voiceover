@@ -18,8 +18,32 @@ TTS-ready pricing before calling `generate_speech`. Check `max_text_length` from
 limit.
 Preserve product names and intentional French words. For high-stakes copy or
 uncertain regional phrasing, ask for a native-speaker review. Do not claim perfect
-Darija. Keep each scene independently editable, and keep one voice and delivery
-style unless a character change is intentional.
+Darija. Keep each scene independently editable, and keep one voice for the whole
+video unless a character change is intentional.
+
+Direct the performance, scene by scene:
+
+- **Set `purpose` on every clip, by the mood of the scene and not by the platform.**
+  Left out, everything is read like an ad. `commercial_ad` is lively, also for
+  announcements and funny or surprising texts. `story_telling` is calm and warm, for
+  stories, sad texts, documentaries and tutorials. `social_reel` is quick, informal
+  chat to camera. `other` is a plain read for phone messages, and `speed` does
+  nothing with it on most voices. One video can use several styles with one voice.
+- **Choose a voice that suits the script** from the `description`, `suits` and
+  `is_recommended` fields of `list_voices`. Say which one you chose and give its
+  preview link, so the user can ask for another.
+- **Put the emotion in the words.** The voice acts on what the sentence says, so an
+  angry or sad line needs no tag. When the user gave the text, keep their words.
+- **Use tags only for what words cannot do**, right before the words they belong to,
+  two at most in a clip: `[laughs]` or `[giggles]` in a funny text, `[gasp]` for a
+  shock, `[long pause]` just before the word you reveal (`...` is a short wait).
+  Add `[sigh]` or `[crying]` only if asked for. `[whispers]`, `[tired]` and
+  `[sarcastic]` last until the clip ends, so give a whispered line its own clip.
+  Other tags, such as `[happy]` or `[angry]`, and emojis do little. Ads need no
+  tags, and neither do voices with `adds_emotion_itself`.
+- **Leave tags out of captions.** They are for the voice, not for the viewer.
+
+Example: `دخل للحانوت باش يشري الخبز، [laughs] وخرج بلا صباطو.`
 
 Before generation, create a scene manifest in the user's video project containing
 scene ID, narration, voice, purpose, country, speed, job ID, local audio path and
