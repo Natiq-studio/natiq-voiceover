@@ -24,11 +24,19 @@ video unless a character change is intentional.
 Direct the performance, scene by scene:
 
 - **Set `purpose` on every clip, by the mood of the scene and not by the platform.**
-  Left out, everything is read like an ad. `commercial_ad` is lively, also for
+  Left out, everything is read like an ad (unless `acting_note` is provided, in which
+  case `purpose` defaults to `other`). `commercial_ad` is lively, also for
   announcements and funny or surprising texts. `story_telling` is calm and warm, for
   stories, sad texts, documentaries and tutorials. `social_reel` is quick, informal
-  chat to camera. `other` is a plain read for phone messages, and `speed` does
-  nothing with it on most voices. One video can use several styles with one voice.
+  chat to camera. `other` is a plain neutral read — or pair it with `acting_note` for
+  custom scene-by-scene acting. One video can use several styles with one voice.
+- **Use `acting_note` when a line needs specific acting** (up to 280 characters,
+  never read aloud) — e.g. `"Exhausted, polite, his voice nearly breaks. Slow."` or
+  `"Quietly angry, restrained tension, low firm voice."`. Keep it short and concrete:
+  tone, emotion, and pacing only. The Algerian accent instruction always stays first,
+  and on premium voices the note is converted automatically into inline delivery cues
+  without changing a single word of the script. Leave `acting_note` out when a preset
+  purpose already fits.
 - **Choose a voice that suits the script** from the `description`, `suits` and
   `is_recommended` fields of `list_voices`. Say which one you chose and give its
   preview link, so the user can ask for another.
