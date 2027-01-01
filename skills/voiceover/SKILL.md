@@ -23,20 +23,18 @@ video unless a character change is intentional.
 
 Direct the performance, scene by scene:
 
-- **Set `purpose` on every clip, by the mood of the scene and not by the platform.**
-  Left out, everything is read like an ad (unless `acting_note` is provided, in which
-  case `purpose` defaults to `other`). `commercial_ad` is lively, also for
-  announcements and funny or surprising texts. `story_telling` is calm and warm, for
-  stories, sad texts, documentaries and tutorials. `social_reel` is quick, informal
-  chat to camera. `other` is a plain neutral read — or pair it with `acting_note` for
-  custom scene-by-scene acting. One video can use several styles with one voice.
-- **Use `acting_note` when a line needs specific acting** (up to 280 characters,
-  never read aloud) — e.g. `"Exhausted, polite, his voice nearly breaks. Slow."` or
-  `"Quietly angry, restrained tension, low firm voice."`. Keep it short and concrete:
-  tone, emotion, and pacing only. The Algerian accent instruction always stays first,
-  and on premium voices the note is converted automatically into inline delivery cues
-  without changing a single word of the script. Leave `acting_note` out when a preset
-  purpose already fits.
+- **Set `purpose` on every clip, by the feel of the scene and not by the platform.**
+  Left out, everything is read like an ad (unless `mood` is provided, in which case
+  `purpose` defaults to `other`). `commercial_ad` is lively, also for announcements
+  and funny or surprising texts. `story_telling` is calm and warm, for stories, sad
+  texts, documentaries and tutorials. `social_reel` is quick, informal chat to
+  camera. `other` is a plain neutral read, or paired with a curated `mood`. One video
+  can use several styles with one voice.
+- **Use `mood` when a line needs a specific tested vocal mood** (never read aloud,
+  only curated IDs accepted so the Algerian accent stays intact): `tired`,
+  `whispering`, `proud`, `angry_quiet`, `heartfelt`, `suspense`, `warm_narrator`,
+  `playful`, `friendly_advice`, `excited`, `urgent_news`, `documentary`. Leave `mood`
+  out when a preset `purpose` already fits.
 - **Choose a voice that suits the script** from the `description`, `suits` and
   `is_recommended` fields of `list_voices`. Say which one you chose and give its
   preview link, so the user can ask for another.

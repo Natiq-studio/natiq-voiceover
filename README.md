@@ -57,9 +57,9 @@ When installed, `/natiq-voiceover:voiceover` automatically defers Algerian
 Darija (`country: "dz"`) script drafting and auditing to
 `/natiq-darija:algerian-darija` before generating audio.
 
-### Upgrading to 1.4
+### Upgrading to 1.5
 
-Version 1.4 adds `acting_note` to `generate_speech` and the voiceover skill: describe how a line should be acted (tone, emotion, pacing — never read aloud) while keeping the Algerian accent first. Update the marketplace and plugin through `/plugin`; your saved key keeps working.
+Version 1.5 replaces free-text acting notes with 12 curated, accent-safe vocal moods (`mood` on `generate_speech`: `tired`, `whispering`, `proud`, `angry_quiet`, `heartfelt`, `suspense`, `warm_narrator`, `playful`, `friendly_advice`, `excited`, `urgent_news`, `documentary`). Update the marketplace and plugin through `/plugin`; your saved key keeps working.
 
 ### Upgrading to 1.3
 
@@ -108,7 +108,7 @@ To test a local clone: `claude --plugin-dir /path/to/natiq-voiceover`.
 | `list_voices` | Discover current voice IDs, previews and what each voice suits |
 | `list_purposes` | Discover delivery styles and what each one is for |
 | `check_balance` | Read remaining tokens, TTS/STT pricing and your account's `max_text_length` per clip |
-| `generate_speech` | Submit one scene (`purpose`: a delivery style; `country`: `dz`, `msa`, `fr`, `en`; `speed`: `slow`, `normal`, `fast`; `acting_note`: optional vocal acting direction); spends tokens once per call |
+| `generate_speech` | Submit one scene (`purpose`: a delivery style; `mood`: optional curated vocal mood; `country`: `dz`, `msa`, `fr`, `en`; `speed`: `slow`, `normal`, `fast`); spends tokens once per call |
 | `get_speech` | Poll an owned job and refresh its audio URL |
 | `list_speech` | Recover recent jobs after an interrupted response |
 | `start_transcription` | Get a one-time link to upload one Darija recording; spends tokens per started minute on upload |
@@ -132,9 +132,9 @@ the text. If you do not name a style, Claude chooses one from the mood of the sc
 | `commercial_ad` (default) | Ads, announcements, funny or surprising texts |
 | `social_reel` | Vlogs and reels where somebody talks to the camera |
 | `story_telling` | Stories, sad or tender texts, documentaries, tutorials |
-| `other` | Phone messages and neutral information, or custom acting when paired with `acting_note` |
+| `other` | Phone messages and neutral information, or paired with a curated `mood` |
 
-For custom line-by-line acting, pass `acting_note` (up to 280 characters, never read aloud) — e.g. `"Exhausted, polite, his voice nearly breaks. Slow."`. When `acting_note` is provided without `purpose`, `purpose` defaults to `other` so the default ad energy does not fight a quiet or dramatic read. On premium voices, the note is converted automatically into inline delivery cues without changing a single word of the script.
+For a specific vocal tone, pass `mood` using one of the 12 curated IDs (`tired`, `whispering`, `proud`, `angry_quiet`, `heartfelt`, `suspense`, `warm_narrator`, `playful`, `friendly_advice`, `excited`, `urgent_news`, `documentary`). When `mood` is provided without `purpose`, `purpose` defaults to `other` so the default ad energy does not fight a quiet or dramatic read. Only curated moods are accepted so the Algerian accent stays consistent across every voice.
 
 You can ask for a laugh, a whisper or a pause in your own words. Claude writes the
 tag in the text, right before the words it belongs to:
